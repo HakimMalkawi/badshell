@@ -1,0 +1,4 @@
+/badshell
+/build/
+*.o
+.DS_Store
