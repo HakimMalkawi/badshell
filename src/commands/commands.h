@@ -1,8 +1,9 @@
 #pragma once
 
+#include <stdbool.h>
 #include <stddef.h>
 
-#include "utils.h"
+#include "../utils/utils.h"
 
 #define FOR_ORIGIN(DO)           \
     DO(internal, cmd_name name;) \
@@ -23,6 +24,7 @@ typedef enum ORIGIN_NAME
 #define GEN_ORIGIN_NAME(ORIGIN, NAME_PROP_) ORIGIN##_origin,
     FOR_ORIGIN(GEN_ORIGIN_NAME)
 } origin_name;
+#undef GEN_ORIGIN_NAME
 
 typedef enum INTERNAL_COMMAND_NAME
 {
@@ -30,6 +32,7 @@ typedef enum INTERNAL_COMMAND_NAME
     FOR_COMMAND(GEN_INTERNAL_COMMAND_NAME_LIST_ITEM)
     internal_command_count
 } cmd_name;
+#undef GEN_INTERNAL_COMMAND_NAME_LIST_ITEM
 
 #define BASE_COMMAND_PROPS() \
     const char *literal;     \
@@ -43,6 +46,9 @@ typedef enum INTERNAL_COMMAND_NAME
     } ORIGIN##_cmd;
 
 FOR_ORIGIN(GEN_COMMAND_VARIANTS)
+#undef BASE_COMMAND_PROPS
+#undef GEN_COMMAND_VARIANTS
+#undef FOR_ORIGIN
 
 typedef struct command
 {
@@ -55,17 +61,9 @@ typedef struct command
     };
 } cmd;
 
-cmd generate_command(const char *command_name, origin_name origin, char *path);
-cmd find_command(const char *command_name);
 void handle_type_command(const args input_args);
 void handle_echo_command(char *const *input_arg_values);
 void handle_cd_command(const args input_args);
 char *handle_pwd_command(bool should_return_path);
 void handle_external_command(cmd command, char *const *input_arg_values);
 void handle_unknown_command(const char *command_name);
-
-#undef FOR_ORIGIN
-#undef GEN_ORIGIN_NAME
-#undef GEN_INTERNAL_COMMAND_NAME_LIST_ITEM
-#undef BASE_COMMAND_PROPS
-#undef GEN_COMMAND_VARIANTS
