@@ -1,26 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "utils/utils.h"
 #include "handlers/handlers.h"
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
 
-  while (1)
-  {
-    const char **input = malloc(BUFSIZ * sizeof(char));
-    handle_input(input);
+  while (true) {
+    char **input_buffer = malloc(BUFSIZ * sizeof(char));
+    handle_input(input_buffer);
 
-    args input_args = build_args(*input);
+    const args input_args = build_args(*input_buffer);
     handle_command(input_args);
 
-    free(input);
-    for (int input_arg_index = 0; input_arg_index < input_args.length; ++input_arg_index)
-    {
-      free(input_args.values[input_arg_index]);
-    }
-    free(input_args.values);
+    free(input_buffer);
+    free_input_args(&input_args);
   }
 
   return 0;

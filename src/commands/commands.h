@@ -5,60 +5,55 @@
 
 #include "../utils/utils.h"
 
-#define FOR_ORIGIN(DO)           \
-    DO(internal, cmd_name name;) \
-    DO(external, char *path;)    \
-    DO(unknown, )
+#define FOR_ORIGIN(DO)                                                         \
+  DO(internal, cmd_name name;)                                                 \
+  DO(external, char *path;)                                                    \
+  DO(unknown, )
 
-#define FOR_COMMAND(DO) \
-    DO(exit)            \
-    DO(echo)            \
-    DO(pwd)             \
-    DO(cd)              \
-    DO(type)
+#define FOR_COMMAND(DO)                                                        \
+  DO(exit)                                                                     \
+  DO(echo)                                                                     \
+  DO(pwd)                                                                      \
+  DO(cd)                                                                       \
+  DO(type)
 
 #define GEN_INTERNAL_COMMAND_NAME(NAME) NAME##_command
 
-typedef enum ORIGIN_NAME
-{
+typedef enum ORIGIN_NAME {
 #define GEN_ORIGIN_NAME(ORIGIN, NAME_PROP_) ORIGIN##_origin,
-    FOR_ORIGIN(GEN_ORIGIN_NAME)
+  FOR_ORIGIN(GEN_ORIGIN_NAME)
 } origin_name;
 #undef GEN_ORIGIN_NAME
 
-typedef enum INTERNAL_COMMAND_NAME
-{
-#define GEN_INTERNAL_COMMAND_NAME_LIST_ITEM(NAME) GEN_INTERNAL_COMMAND_NAME(NAME),
-    FOR_COMMAND(GEN_INTERNAL_COMMAND_NAME_LIST_ITEM)
-    internal_command_count
+typedef enum INTERNAL_COMMAND_NAME {
+#define GEN_INTERNAL_COMMAND_NAME_LIST_ITEM(NAME)                              \
+  GEN_INTERNAL_COMMAND_NAME(NAME),
+  FOR_COMMAND(GEN_INTERNAL_COMMAND_NAME_LIST_ITEM) internal_command_count
 } cmd_name;
 #undef GEN_INTERNAL_COMMAND_NAME_LIST_ITEM
 
-#define BASE_COMMAND_PROPS() \
-    const char *literal;     \
-    size_t length;
+#define BASE_COMMAND_PROPS()                                                   \
+  const char *literal;                                                         \
+  size_t length;
 
-#define GEN_COMMAND_VARIANTS(ORIGIN, ...) \
-    typedef struct ORIGIN##_command       \
-    {                                     \
-        BASE_COMMAND_PROPS()              \
-        __VA_ARGS__                       \
-    } ORIGIN##_cmd;
+#define GEN_COMMAND_VARIANTS(ORIGIN, ...)                                      \
+  typedef struct ORIGIN##_command {                                            \
+    BASE_COMMAND_PROPS()                                                       \
+    __VA_ARGS__                                                                \
+  } ORIGIN##_cmd;
 
 FOR_ORIGIN(GEN_COMMAND_VARIANTS)
 #undef BASE_COMMAND_PROPS
 #undef GEN_COMMAND_VARIANTS
 #undef FOR_ORIGIN
 
-typedef struct command
-{
-    origin_name origin;
-    union
-    {
-        const internal_cmd *internal_command;
-        external_cmd external_command;
-        unknown_cmd unknown_command;
-    };
+typedef struct command {
+  origin_name origin;
+  union {
+    const internal_cmd *internal_command;
+    external_cmd external_command;
+    unknown_cmd unknown_command;
+  };
 } cmd;
 
 void handle_type_command(const args input_args);
