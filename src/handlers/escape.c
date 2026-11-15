@@ -1,6 +1,6 @@
 #include "handlers.h"
 
-bool handle_escape(const tokenizer_args args, const char *esc_chars) {
+bool escape(const tokenizer_args args, const char *esc_chars) {
   bool is_next_char_escapable = false;
   while (true) {
     if (esc_chars == NULL) {

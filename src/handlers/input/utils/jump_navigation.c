@@ -16,13 +16,14 @@
       input_data->cursor_position OP;                                          \
     }                                                                          \
   }                                                                            \
+                                                                               \
   while (input_data->buffer[input_data->cursor_position] != ' ') {             \
     GUARD_OUT_OF_BOUNDS(OP)                                                    \
     input_data->cursor_position OP;                                            \
   }
 
-void handle_jump_navigation(input_data *input_data,
-                            jump_navigation_codes jump_navigation_codes) {
+void jump_navigation(input_data *input_data,
+                     jump_navigation_codes jump_navigation_codes) {
 
   switch (jump_navigation_codes) {
   case CMD_LEFT: {
@@ -42,7 +43,6 @@ void handle_jump_navigation(input_data *input_data,
 
   case OPT_RIGHT: {
     JUMP_TO_NEXT_WORD(++)
-
     break;
   }
 

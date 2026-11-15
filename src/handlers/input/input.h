@@ -8,8 +8,6 @@ typedef const enum {
   BACKSPACE = 127,
   TAB = 9,
   CTRL_C = 3,
-  CMD_LEFT = 1,
-  CMD_RIGHT = 5,
   ESCAPE_INTRODUCER = 27,
 } key_codes;
 
@@ -22,6 +20,8 @@ typedef const enum {
 } arrow_codes;
 
 typedef const enum {
+  CMD_LEFT = 1,
+  CMD_RIGHT = 5,
   OPT_LEFT = 98,
   OPT_RIGHT = 102,
 } jump_navigation_codes;

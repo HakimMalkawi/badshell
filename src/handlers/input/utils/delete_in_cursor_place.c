@@ -1,6 +1,6 @@
 #include "utils.h"
 
-void handle_delete_in_cursor_place(input_data *input_data) {
+void delete_in_cursor_place(input_data *input_data) {
   if (input_data->length) {
     for (int index = input_data->cursor_position - 1;
          index < input_data->length; index++) {

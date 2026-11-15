@@ -14,7 +14,7 @@ void handle_external_command(const cmd command, char *const *input_arg_values) {
   };
 
   case 0: {
-    execv(command.external_command.path, input_arg_values);
+    execv(command.handle_external_command.path, input_arg_values);
     break;
   }
 
@@ -33,5 +33,5 @@ void handle_external_command(const cmd command, char *const *input_arg_values) {
   }
   }
 
-  free(command.external_command.path);
+  free(command.handle_external_command.path);
 }

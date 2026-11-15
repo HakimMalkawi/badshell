@@ -29,12 +29,13 @@ cmd generate_command(const char *command_name, const origin_name origin,
   }
 
   case external_origin: {
-    command.external_command = BASE_COMMAND_PROPS(external_cmd, .path = path);
+    command.handle_external_command =
+        BASE_COMMAND_PROPS(external_cmd, .path = path);
     break;
   }
 
   case unknown_origin: {
-    command.unknown_command = BASE_COMMAND_PROPS(unknown_cmd);
+    command.handle_unknown_command = BASE_COMMAND_PROPS(unknown_cmd);
     break;
   }
   }

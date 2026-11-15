@@ -28,7 +28,6 @@ char *resolve_path(const char *path) {
       break;
     }
     }
-
     free(path_start);
   } else {
     strcpy(resolved_path, env_path);

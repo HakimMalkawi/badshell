@@ -2,13 +2,23 @@
 #include "../commands/utils/utils.h"
 #include "handlers.h"
 
-void handle_execute(const args input_args) {
+void execute(const args input_args) {
   if (input_args.length) {
     const cmd command = find_command(input_args.values[0]);
 
     switch (command.origin) {
     case internal_origin: {
       switch (command.internal_command->name) {
+      case cd_command: {
+        handle_cd_command(input_args);
+        break;
+      }
+
+      case complete_command: {
+        handle_complete_command(input_args);
+        break;
+      }
+
       case echo_command: {
         handle_echo_command(input_args.values);
         break;
@@ -16,11 +26,6 @@ void handle_execute(const args input_args) {
 
       case pwd_command: {
         handle_pwd_command(false);
-        break;
-      }
-
-      case cd_command: {
-        handle_cd_command(input_args);
         break;
       }
 
@@ -33,6 +38,10 @@ void handle_execute(const args input_args) {
         exit_with_new_line();
         break;
       }
+
+      case internal_command_count: {
+        break;
+      }
       }
       break;
     }
@@ -43,7 +52,7 @@ void handle_execute(const args input_args) {
     }
 
     case unknown_origin: {
-      handle_unknown_command(command.unknown_command.literal);
+      handle_unknown_command(command.handle_unknown_command.literal);
       break;
     }
     }

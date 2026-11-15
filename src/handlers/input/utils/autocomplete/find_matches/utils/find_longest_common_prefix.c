@@ -1,17 +1,15 @@
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "../handle_find_matches.h"
+#include "../find_matches.h"
 #include "utils.h"
 
-str_data
-handle_find_longest_common_prefix(const str_data *latest_arg,
-                                  const arg_matches_data *arg_matches) {
+str_data find_longest_common_prefix(const str_data *last_input_arg,
+                                    const arg_matches_data *arg_matches) {
 
-  int trimmed_path_end_index = latest_arg->length;
+  int trimmed_path_end_index = last_input_arg->length;
   while (trimmed_path_end_index > 0 &&
-         latest_arg->name[trimmed_path_end_index - 1] != '/') {
+         last_input_arg->name[trimmed_path_end_index - 1] != '/') {
     trimmed_path_end_index--;
   }
 
@@ -31,9 +29,9 @@ handle_find_longest_common_prefix(const str_data *latest_arg,
 
   str_data autocompleted_arg = {
       .name = calloc((longest_arg_match.length + 1), sizeof(char)),
-      .length = latest_arg->length - trimmed_path_end_index,
+      .length = last_input_arg->length - trimmed_path_end_index,
   };
-  strcat(autocompleted_arg.name, latest_arg->name + trimmed_path_end_index);
+  strcat(autocompleted_arg.name, last_input_arg->name + trimmed_path_end_index);
 
   bool longest_prefix_found = false;
   while (true) {
@@ -60,7 +58,8 @@ handle_find_longest_common_prefix(const str_data *latest_arg,
       .name = calloc(result_len, sizeof(char)),
       .length = 0,
   };
-  strncat(autocompleted_result.name, latest_arg->name, trimmed_path_end_index);
+  strncat(autocompleted_result.name, last_input_arg->name,
+          trimmed_path_end_index);
   strcat(autocompleted_result.name, autocompleted_arg.name);
 
   free(autocompleted_arg.name);

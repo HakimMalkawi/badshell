@@ -7,7 +7,7 @@
 
 #include "handlers.h"
 
-void handle_command(args input_args) {
+void command(args input_args) {
   int redirect_char_idx = -1;
 
   for (int arg_idx = 0; arg_idx < input_args.length; arg_idx++) {
@@ -59,7 +59,7 @@ void handle_command(args input_args) {
     fflush(STREAM);                                                            \
     const int stream_file = dup(STREAM_FILE_DESC);                             \
     dup2(redirect_file, STREAM_FILE_DESC);                                     \
-    handle_execute(input_args);                                                \
+    execute(input_args);                                                       \
     fflush(STREAM);                                                            \
     dup2(stream_file, STREAM_FILE_DESC);                                       \
                                                                                \
@@ -74,5 +74,5 @@ void handle_command(args input_args) {
     free(redirect_char);
     return;
   }
-  handle_execute(input_args);
+  execute(input_args);
 }

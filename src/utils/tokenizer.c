@@ -8,7 +8,7 @@ void tokenizer(const tokenizer_args args, const char separator,
   while (args.input[*args.input_idx] != separator &&
          *args.input_idx < args.input_len) {
     if (args.input[*args.input_idx] == '\\' && esc_chars != NULL) {
-      handle_escape(args, esc_chars);
+      escape(args, esc_chars);
       continue;
     }
 

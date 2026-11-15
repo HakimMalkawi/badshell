@@ -12,8 +12,8 @@ void handle_cd_command(const args input_args) {
   }
 
   const char *path = input_args.values[1];
-
   char *const resolved_path = resolve_path(path);
+
   switch (chdir(resolved_path)) {
   case -1: {
     switch (errno) {

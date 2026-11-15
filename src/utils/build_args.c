@@ -44,7 +44,7 @@ args build_args(const char *input_buffer) {
         continue;
       }
       case BACKSLASH_CHAR: {
-        handle_escape(tokenizer_args, NULL);
+        escape(tokenizer_args, NULL);
         continue;
       }
       }

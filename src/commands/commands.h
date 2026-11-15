@@ -15,7 +15,8 @@
   DO(echo)                                                                     \
   DO(pwd)                                                                      \
   DO(cd)                                                                       \
-  DO(type)
+  DO(type)                                                                     \
+  DO(complete)
 
 #define GEN_INTERNAL_COMMAND_NAME(NAME) NAME##_command
 
@@ -51,14 +52,15 @@ typedef struct command {
   origin_name origin;
   union {
     const internal_cmd *internal_command;
-    external_cmd external_command;
-    unknown_cmd unknown_command;
+    external_cmd handle_external_command;
+    unknown_cmd handle_unknown_command;
   };
 } cmd;
 
-void handle_type_command(const args input_args);
-void handle_echo_command(char *const *input_arg_values);
 void handle_cd_command(const args input_args);
-char *handle_pwd_command(bool should_return_path);
+void handle_complete_command(const args input_args);
+void handle_echo_command(char *const *input_arg_values);
 void handle_external_command(cmd command, char *const *input_arg_values);
+char *handle_pwd_command(bool should_return_path);
+void handle_type_command(const args input_args);
 void handle_unknown_command(const char *command_name);

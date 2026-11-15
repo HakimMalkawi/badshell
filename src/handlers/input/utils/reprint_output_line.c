@@ -6,7 +6,7 @@
 
 #define INPUT_START_POSITION 3
 
-void handle_reprint_output_line(const input_data *input_data) {
+void reprint_output_line(const input_data *input_data) {
   char ansi_clearline[8];
   sprintf(ansi_clearline, "\x1b[%dG\x1b[K", INPUT_START_POSITION);
 

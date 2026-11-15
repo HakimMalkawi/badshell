@@ -1,7 +1,5 @@
 #pragma once
 
-#include <stddef.h>
-
 #include "../../../input/input.h"
 
 typedef struct {
@@ -9,4 +7,4 @@ typedef struct {
   size_t count;
 } internal_commands_data;
 
-void handle_autocomplete(input_data *input_data);
+void autocomplete(input_data *input_data);

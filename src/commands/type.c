@@ -16,9 +16,9 @@ void handle_type_command(const args input_args) {
       break;
 
     case external_origin:
-      printf("%s is %s\n", command.external_command.literal,
-             command.external_command.path);
-      free(command.external_command.path);
+      printf("%s is %s\n", command.handle_external_command.literal,
+             command.handle_external_command.path);
+      free(command.handle_external_command.path);
       break;
 
     case unknown_origin:
