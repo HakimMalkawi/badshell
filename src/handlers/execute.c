@@ -47,7 +47,7 @@ void execute(const args input_args) {
     }
 
     case external_origin: {
-      handle_external_command(command, input_args.values);
+      handle_external_command(command, input_args);
       break;
     }
 

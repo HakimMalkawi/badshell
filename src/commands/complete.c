@@ -5,6 +5,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include "./../handlers/input/utils/autocomplete/autocomplete.h"
 #include "commands.h"
 
 static char *COMPLETIONS_PATH = "~/.completions";
@@ -59,12 +60,7 @@ flags validate_flag(char *raw_flag) {
 
 void handle_complete_command(const args input_args) {
   flags flag = validate_flag(input_args.values[1]);
-  char *completions_path = resolve_path(COMPLETIONS_PATH);
-  FILE *completion_file = fopen(completions_path, "a+");
-  if (!completion_file) {
-    exit_with_error("Something went wrong, I'm genuinely don't feel like "
-                    "error handling in this project!");
-  }
+  FILE *completion_file = open_completions_file("a+");
 
   switch (input_args.length) {
   case 3: {
@@ -74,35 +70,33 @@ void handle_complete_command(const args input_args) {
     switch (flag) {
     case flag_p: {
       char completion_entry[1000];
-      bool match_found = false;
+      char *completion_match = NULL;
+      char *extracted_completion_path;
       while (
           fgets(completion_entry, sizeof(completion_entry), completion_file)) {
-        char *extracted_completion_command;
-        char *extracted_completion_path;
-        extracted_completion_command =
+        char *extracted_completion_command =
             strtok_r(completion_entry, " ", &extracted_completion_path);
 
         if (!strncmp(extracted_completion_command, command_name,
                      command_name_len)) {
-          extracted_completion_path[strlen(extracted_completion_path) - 1] =
-              '\0';
-
-          printf("complete -C \'%s\' %s\n", extracted_completion_path,
-                 command_name);
-
-          match_found = true;
+          completion_match = strdup(extracted_completion_path);
+          completion_match[strlen(completion_match) - 1] = '\0';
         }
       }
 
-      if (!match_found) {
+      if (!completion_match) {
         printf("complete: %s: no completion specification\n", command_name);
+        break;
       }
 
+      printf("complete -C \'%s\' %s\n", completion_match, command_name);
+      free(completion_match);
       break;
     }
 
     case flag_C: {
       printf("complete: no completion filepath was given\n");
+      break;
     }
 
     case flag_UNKNOWN: {
@@ -132,5 +126,4 @@ void handle_complete_command(const args input_args) {
   }
 
   fclose(completion_file);
-  free(completions_path);
 }

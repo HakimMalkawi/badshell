@@ -77,7 +77,7 @@ args build_args(const char *input_buffer) {
   return args;
 }
 
-void free_input_args(const args *input_args) {
+void free_args(const args *input_args) {
   for (int input_arg_index = 0; input_arg_index < input_args->length;
        ++input_arg_index) {
     free(input_args->values[input_arg_index]);

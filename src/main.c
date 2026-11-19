@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
     command(input_args);
 
     free(input_buffer);
-    free_input_args(&input_args);
+    free_args(&input_args);
   }
 
   return 0;

@@ -1,10 +1,11 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
 #include "commands.h"
 
-void handle_external_command(const cmd command, char *const *input_arg_values) {
+void handle_external_command(const cmd command, const args input_args) {
   const pid_t pid = fork();
 
   switch (pid) {
@@ -14,22 +15,33 @@ void handle_external_command(const cmd command, char *const *input_arg_values) {
   };
 
   case 0: {
-    execv(command.handle_external_command.path, input_arg_values);
+    args resolved_input_args = {0};
+    for (int index = 0; index < input_args.length; index++) {
+      char *resolved_arg = resolve_path(input_args.values[index]);
+      resolved_input_args.values =
+          realloc(resolved_input_args.values, ++resolved_input_args.length);
+      resolved_input_args.values[resolved_input_args.length - 1] = resolved_arg;
+    }
+
+    resolved_input_args.values[resolved_input_args.length] = NULL;
+    if (execv(command.handle_external_command.path,
+              resolved_input_args.values) == -1) {
+      perror("execv");
+      exit_with_error("");
+    };
+
+    free_args(&resolved_input_args);
     break;
   }
 
   default: {
     int status;
+    waitpid(pid, &status, 0);
 
-    if (waitpid(pid, &status, 0) == -1) {
-      exit_with_error("Error when terminating child proceess");
+    if (!WIFEXITED(status)) {
+      exit_with_error("Child process exited in an unexpected way");
     }
-
-    else if (WIFEXITED(status)) {
-      break;
-    }
-
-    exit_with_error("Child process exited in an unexpected way");
+    break;
   }
   }
 

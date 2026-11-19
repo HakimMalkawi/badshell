@@ -16,7 +16,7 @@ typedef struct {
 } tokenizer_args;
 
 args build_args(const char *user_input);
-void free_input_args(const args *input_args);
+void free_args(const args *input_args);
 char *resolve_path(const char *path);
 void tokenizer(const tokenizer_args args, const char separator,
                const char *esc_chars);

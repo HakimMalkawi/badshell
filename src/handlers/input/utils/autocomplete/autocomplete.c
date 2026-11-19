@@ -1,5 +1,8 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include "../../input.h"
 #include "autocomplete.h"
@@ -10,13 +13,15 @@
 void autocomplete(input_data *input_data) {
   static char *prev_input = NULL;
   static bool is_first_tab_attempt = true;
+
   arg_matches_data arg_matches = {0};
+  find_completions(input_data->buffer, &arg_matches);
+
+  is_first_tab_attempt = get_has_input_changed(input_data->buffer, &prev_input)
+                             ? true
+                             : is_first_tab_attempt;
+
   int last_input_arg_index = get_last_input_arg_index(input_data);
-
-  if (get_has_input_changed(input_data->buffer, &prev_input)) {
-    is_first_tab_attempt = true;
-  }
-
   str_data last_input_arg = {
       .name = strdup(input_data->buffer + last_input_arg_index),
       .length = strlen(last_input_arg.name),
