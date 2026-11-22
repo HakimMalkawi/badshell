@@ -3,7 +3,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "commands.h"
+#include "../handlers.h"
 
 void handle_external_command(const cmd command, const args input_args) {
   const pid_t pid = fork();

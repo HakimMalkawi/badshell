@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
     input(input_buffer);
 
     const args input_args = build_args(*input_buffer);
-    command(input_args);
+    execute(input_args);
 
     free(input_buffer);
     free_args(&input_args);

@@ -12,7 +12,8 @@ static char *COMPLETIONS_PATH = "~/.completions";
 
 #define FOR_FLAGS(DO)                                                          \
   DO(p, 'p')                                                                   \
-  DO(C, 'C')
+  DO(C, 'C')                                                                   \
+  DO(r, 'r')
 
 #define GEN_FLAG(FLAG) flag_##FLAG
 
@@ -60,7 +61,7 @@ flags validate_flag(char *raw_flag) {
 
 void handle_complete_command(const args input_args) {
   flags flag = validate_flag(input_args.values[1]);
-  FILE *completion_file = open_completions_file("a+");
+  FILE *completions_file = open_completions_file("a+");
 
   switch (input_args.length) {
   case 3: {
@@ -73,7 +74,7 @@ void handle_complete_command(const args input_args) {
       char *completion_match = NULL;
       char *extracted_completion_path;
       while (
-          fgets(completion_entry, sizeof(completion_entry), completion_file)) {
+          fgets(completion_entry, sizeof(completion_entry), completions_file)) {
         char *extracted_completion_command =
             strtok_r(completion_entry, " ", &extracted_completion_path);
 
@@ -99,6 +100,36 @@ void handle_complete_command(const args input_args) {
       break;
     }
 
+    case flag_r: {
+      char completion_entry[1000];
+      char *extracted_completion_path;
+      char *old_completions_file_path = resolve_path("~/.completions");
+      char *new_completions_file_path = resolve_path("~/.new_completions");
+      FILE *new_completions_file = fopen(new_completions_file_path, "w+");
+
+      while (
+          fgets(completion_entry, sizeof(completion_entry), completions_file)) {
+        char *completion_entry_copy = strdup(completion_entry);
+        char *extracted_completion_command =
+            strtok_r(completion_entry, " ", &extracted_completion_path);
+
+        if (!strcmp(extracted_completion_command, command_name)) {
+          continue;
+        }
+
+        fwrite(completion_entry_copy, strlen(completion_entry_copy), 1,
+               new_completions_file);
+        free(completion_entry_copy);
+      }
+      fclose(new_completions_file);
+
+      renameat(fileno(new_completions_file), new_completions_file_path,
+               fileno(new_completions_file), old_completions_file_path);
+      free(old_completions_file_path);
+      free(new_completions_file_path);
+      break;
+    }
+
     case flag_UNKNOWN: {
       break;
     }
@@ -113,7 +144,7 @@ void handle_complete_command(const args input_args) {
     char *write_buffer =
         calloc(strlen(command_name) + strlen(filepath) + 3, sizeof(char));
     sprintf(write_buffer, "%s %s\n", command_name, filepath);
-    fwrite(write_buffer, strlen(write_buffer), 1, completion_file);
+    fwrite(write_buffer, strlen(write_buffer), 1, completions_file);
 
     free(filepath);
     free(write_buffer);
@@ -125,5 +156,5 @@ void handle_complete_command(const args input_args) {
   }
   }
 
-  fclose(completion_file);
+  fclose(completions_file);
 }

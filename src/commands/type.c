@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "commands.h"
+#include "../handlers/handlers.h"
 #include "utils/utils.h"
 
 void handle_type_command(const args input_args) {
