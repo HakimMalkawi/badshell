@@ -1,13 +1,14 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "../../input.h"
+#include "../input/input.h"
 #include "autocomplete.h"
-#include "find_matches/find_matches.h"
-#include "find_matches/utils/utils.h"
+#include "../find_matches/find_matches.h"
+#include "../find_matches/utils/utils.h"
 #include "utils/utils.h"
 
 void autocomplete(input_data *input_data) {

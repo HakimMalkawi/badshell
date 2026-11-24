@@ -2,6 +2,8 @@
 
 #include <stddef.h>
 
+#include "../handlers/find_matches/find_matches.h"
+
 typedef struct {
   size_t length;
   char **values;
@@ -17,6 +19,7 @@ typedef struct {
 
 args build_args(const char *user_input);
 void free_args(const args *input_args);
+str_data int_to_str(int number);
 char *resolve_path(const char *path);
 void tokenizer(const tokenizer_args args, const char separator,
                const char *esc_chars);

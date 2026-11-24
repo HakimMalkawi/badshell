@@ -3,7 +3,7 @@
 
 #include "../handlers.h"
 #include "input.h"
-#include "utils/autocomplete/autocomplete.h"
+#include "../autocomplete/autocomplete.h"
 #include "utils/utils.h"
 
 void input(char **input_buffer) {

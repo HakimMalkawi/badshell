@@ -5,10 +5,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include "./../handlers/input/utils/autocomplete/autocomplete.h"
+#include "../handlers/autocomplete/autocomplete.h"
 #include "commands.h"
-
-static char *COMPLETIONS_PATH = "~/.completions";
+#include "complete.h"
 
 #define FOR_FLAGS(DO)                                                          \
   DO(p, 'p')                                                                   \
@@ -103,8 +102,8 @@ void handle_complete_command(const args input_args) {
     case flag_r: {
       char completion_entry[1000];
       char *extracted_completion_path;
-      char *old_completions_file_path = resolve_path("~/.completions");
-      char *new_completions_file_path = resolve_path("~/.new_completions");
+      char *old_completions_file_path = resolve_path(COMPLETIONS_FILE_PATH);
+      char *new_completions_file_path = resolve_path(TMP_COMPLETIONS_FILE_PATH);
       FILE *new_completions_file = fopen(new_completions_file_path, "w+");
 
       while (

@@ -1,8 +1,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../../../../../commands/utils/utils.h"
-#include "../autocomplete.h"
+#include "../../commands/utils/utils.h"
+#include "../autocomplete/autocomplete.h"
 #include "find_matches.h"
 #include "utils/utils.h"
 

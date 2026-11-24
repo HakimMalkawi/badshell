@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../find_matches/utils/utils.h"
+#include "../../find_matches/utils/utils.h"
 #include "utils.h"
 
 void append_autocompleted_arg(input_data *input_data,

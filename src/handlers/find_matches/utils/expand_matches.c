@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-#include "../../../../../../commands/utils/utils.h"
+#include "../../../commands/utils/utils.h"
 #include "utils.h"
 
 void expand_arg_matches(arg_matches_data *arg_matches) {

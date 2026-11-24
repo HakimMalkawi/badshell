@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../../../../../../commands/utils/utils.h"
+#include "../../../commands/utils/utils.h"
 #include "utils.h"
 
 char *enforce_filepath_formatting(char *subpath) {

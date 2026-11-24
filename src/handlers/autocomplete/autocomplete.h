@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../../../input/input.h"
-#include "find_matches/find_matches.h"
+#include "../input/input.h"
+#include "../find_matches/find_matches.h"
 
 typedef struct {
   char **names;

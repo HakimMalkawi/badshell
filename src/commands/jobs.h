@@ -1,0 +1,1 @@
+#define JOBS_FILE_PATH "~/.jobs"

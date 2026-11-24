@@ -6,16 +6,14 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "../../../../utils/utils.h"
+#include "../../commands/complete.h"
+#include "../../utils/utils.h"
 #include "autocomplete.h"
-#include "find_matches/find_matches.h"
-#include "find_matches/utils/utils.h"
+#include "../find_matches/find_matches.h"
+#include "../find_matches/utils/utils.h"
 #include "utils/utils.h"
 
-static char *COMPLETIONS_FILE_PATH = "~/.completions";
-static char *COMPLETIONS_OUTPUT_FILE_PATH = "~/.completions_output";
-
-__attribute__((constructor)) void reset_completions() {
+__attribute__((constructor)) void reset_completions(void) {
   fclose(open_completions_file("w"));
 }
 

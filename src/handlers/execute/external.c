@@ -5,8 +5,9 @@
 
 #include "../handlers.h"
 
-void handle_external_command(const cmd command, const args input_args) {
-  const pid_t pid = fork();
+void handle_external_command(const cmd command, const args input_args,
+                             const bool is_forked) {
+  const pid_t pid = is_forked ? 0 : fork();
 
   switch (pid) {
   case -1: {
@@ -19,7 +20,8 @@ void handle_external_command(const cmd command, const args input_args) {
     for (int index = 0; index < input_args.length; index++) {
       char *resolved_arg = resolve_path(input_args.values[index]);
       resolved_input_args.values =
-          realloc(resolved_input_args.values, ++resolved_input_args.length);
+          realloc(resolved_input_args.values,
+                  (++resolved_input_args.length + 1) * sizeof(char *));
       resolved_input_args.values[resolved_input_args.length - 1] = resolved_arg;
     }
 

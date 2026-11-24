@@ -1,4 +1,6 @@
-#include "../../../input.h"
+#include <stdbool.h>
+
+#include "../../input/input.h"
 
 bool get_has_input_changed(const char *current_input, char **prev_input);
 void append_autocompleted_arg(input_data *input_data,

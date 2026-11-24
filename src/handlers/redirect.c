@@ -72,8 +72,8 @@ bool redirect(args input_args) {
 #undef REDIRECT_STREAM
 
     free(redirect_char);
-    return false;
+    return true;
   }
 
-  return true;
+  return false;
 }

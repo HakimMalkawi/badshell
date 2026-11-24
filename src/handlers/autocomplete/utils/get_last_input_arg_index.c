@@ -1,5 +1,5 @@
-#include "../../../input.h"
-#include "../../utils.h"
+#include "../../input/input.h"
+#include "../../input/utils/utils.h"
 
 int get_last_input_arg_index(input_data *input_data) {
   const int original_cursor_position = input_data->cursor_position;
