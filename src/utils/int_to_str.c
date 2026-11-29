@@ -5,11 +5,13 @@
 #include "utils.h"
 
 str_data int_to_str(int number) {
-  char *int_str = calloc(BUFSIZ, sizeof(char));
-  sprintf(int_str, "%d", number);
-
-  return (str_data){
-      .length = strlen(int_str),
-      .name = int_str,
+  str_data int_str = {
+      .length = 0,
+      .name = malloc(BUFSIZ * sizeof(char)),
   };
+  sprintf(int_str.name, "%d", number);
+  int_str.length = strlen(int_str.name);
+  int_str.name = realloc(int_str.name, int_str.length * sizeof(char));
+
+  return int_str;
 }

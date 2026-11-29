@@ -1,8 +1,7 @@
 #pragma once
 
-#include <stddef.h>
-
 #include "../handlers/find_matches/find_matches.h"
+#include <stddef.h>
 
 typedef struct {
   size_t length;
@@ -17,6 +16,7 @@ typedef struct {
   int *arg_index;
 } tokenizer_args;
 
+str_data arr_to_str(args array, char *delimiter);
 args build_args(const char *user_input);
 void free_args(const args *input_args);
 str_data int_to_str(int number);

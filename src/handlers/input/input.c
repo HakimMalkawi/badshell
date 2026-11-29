@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <termios.h>
 
+#include "../autocomplete/autocomplete.h"
 #include "../handlers.h"
 #include "input.h"
-#include "../autocomplete/autocomplete.h"
 #include "utils/utils.h"
 
 void input(char **input_buffer) {
@@ -15,6 +15,7 @@ void input(char **input_buffer) {
   setvbuf(stdout, NULL, _IONBF, BUFSIZ);
   initialize_termios_config(&current_termios_config);
 
+  reap_jobs(false);
   printf("$ ");
 
   while (true) {
