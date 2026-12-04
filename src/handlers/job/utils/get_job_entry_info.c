@@ -3,9 +3,9 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "../../commands/jobs.h"
-
-#include "job.h"
+#include "../../../commands/jobs.h"
+#include "../job.h"
+#include "utils.h"
 
 #define JOB_STATUS_LEN 25
 str_data get_job_entry_info(char *status, args input_args) {

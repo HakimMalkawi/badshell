@@ -3,21 +3,20 @@
 
 #include "../autocomplete/autocomplete.h"
 #include "../handlers.h"
+#include "../job/utils/utils.h"
 #include "input.h"
 #include "utils/utils.h"
 
 void input(char **input_buffer) {
   struct termios current_termios_config;
   input_data input_data = {0};
-  fflush(stdin);
   fflush(stdout);
-  setvbuf(stdin, NULL, _IONBF, BUFSIZ);
-  setvbuf(stdout, NULL, _IONBF, BUFSIZ);
   initialize_termios_config(&current_termios_config);
 
   reap_jobs(false);
   printf("$ ");
 
+  static int relative_history_entry_idx = -1;
   while (true) {
     if (read_next_char(&input_data)) {
       switch ((int)input_data.current_char) {
@@ -27,16 +26,15 @@ void input(char **input_buffer) {
         case ARROW_INTRODUCER: {
           read_next_char(&input_data);
           switch ((int)input_data.current_char) {
-          case UP: {
+          case UP:
+          case DOWN: {
+            handle_history_navigation(&input_data, &relative_history_entry_idx,
+                                      (int)input_data.current_char == UP);
             break;
           }
 
           case RIGHT: {
             move_cursor_forwards(&input_data);
-            break;
-          }
-
-          case DOWN: {
             break;
           }
 
@@ -68,7 +66,7 @@ void input(char **input_buffer) {
 
       case ENTER:
       case NEWLINE: {
-        submit(&input_data, input_buffer);
+        submit(&input_data, input_buffer, &relative_history_entry_idx);
         return;
       }
 

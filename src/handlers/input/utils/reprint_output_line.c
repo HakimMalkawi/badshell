@@ -10,8 +10,7 @@ void reprint_output_line(const input_data *input_data) {
   char ansi_clearline[8];
   sprintf(ansi_clearline, "\x1b[%dG\x1b[K", INPUT_START_POSITION);
 
-  char ansi_place_cursor[4 + sizeof(input_data->cursor_position +
-                                    INPUT_START_POSITION)];
+  char ansi_place_cursor[100];
   sprintf(ansi_place_cursor, "\x1b[%dG",
           input_data->cursor_position + INPUT_START_POSITION);
 

@@ -7,9 +7,9 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "../../commands/jobs.h"
-
-#include "job.h"
+#include "../../../commands/jobs.h"
+#include "../job.h"
+#include "utils.h"
 
 void reap_jobs(bool print_all) {
   jobs_data *jobs_data = get_jobs_data();

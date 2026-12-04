@@ -3,9 +3,9 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "../../commands/jobs.h"
-
-#include "job.h"
+#include "../../../commands/jobs.h"
+#include "../job.h"
+#include "utils.h"
 
 jobs_data *get_jobs_data(void) {
   jobs_data *jobs_data_res = calloc(1, sizeof(jobs_data));

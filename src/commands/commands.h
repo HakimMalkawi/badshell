@@ -11,13 +11,14 @@
   DO(unknown, )
 
 #define FOR_COMMAND(DO)                                                        \
-  DO(exit)                                                                     \
-  DO(echo)                                                                     \
-  DO(pwd)                                                                      \
   DO(cd)                                                                       \
-  DO(type)                                                                     \
   DO(complete)                                                                 \
-  DO(jobs)
+  DO(echo)                                                                     \
+  DO(history)                                                                  \
+  DO(exit)                                                                     \
+  DO(jobs)                                                                     \
+  DO(pwd)                                                                      \
+  DO(type)
 
 #define GEN_INTERNAL_COMMAND_NAME(NAME) NAME##_command
 
@@ -61,6 +62,7 @@ typedef struct command {
 void handle_cd_command(const args input_args);
 void handle_complete_command(const args input_args);
 void handle_echo_command(char *const *input_arg_values);
+void handle_history_command(args input_args);
 void handle_jobs_command(void);
 char *handle_pwd_command(bool should_return_path);
 void handle_type_command(const args input_args);

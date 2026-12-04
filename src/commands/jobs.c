@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../handlers/job/job.h"
+#include "../handlers/job/utils/utils.h"
 #include "commands.h"
 #include "jobs.h"
 

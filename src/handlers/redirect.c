@@ -7,7 +7,7 @@
 
 #include "handlers.h"
 
-bool redirect(args input_args) {
+void redirect(args input_args) {
   int redirect_char_idx = -1;
 
   for (int arg_idx = 0; arg_idx < input_args.length; arg_idx++) {
@@ -72,8 +72,5 @@ bool redirect(args input_args) {
 #undef REDIRECT_STREAM
 
     free(redirect_char);
-    return true;
   }
-
-  return false;
 }

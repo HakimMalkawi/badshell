@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include "../../commands/jobs.h"
-
-#include "job.h"
+#include "../../../commands/jobs.h"
+#include "../job.h"
+#include "utils.h"
 
 void write_jobs(jobs_data *jobs_data) {
   str_data job_numbers_str = arr_to_str(jobs_data->numbers, ",");

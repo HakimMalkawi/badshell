@@ -1,14 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/types.h>
 #include <unistd.h>
 
 #include "../../commands/jobs.h"
-
 #include "job.h"
+#include "utils/utils.h"
 
 void job(args input_args, void (*run)(args input_args, bool is_forked)) {
-  int job = fork();
+  pid_t job = fork();
   switch (job) {
   case -1: {
     exit_with_error(

@@ -17,6 +17,16 @@ void handle_internal_command(cmd command, const args input_args) {
     break;
   }
 
+  case history_command: {
+    handle_history_command(input_args);
+    break;
+  }
+
+  case exit_command: {
+    exit_with_new_line();
+    break;
+  }
+
   case jobs_command: {
     handle_jobs_command();
     break;
@@ -32,13 +42,7 @@ void handle_internal_command(cmd command, const args input_args) {
     break;
   }
 
-  case exit_command: {
-    exit_with_new_line();
-    break;
-  }
-
-  case internal_command_count:
-  default: {
+  case internal_command_count: {
     break;
   }
   }
