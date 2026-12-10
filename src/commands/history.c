@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "../handlers/handlers.h"
 #include "commands.h"
@@ -110,18 +111,19 @@ void handle_history_command(args input_args) {
 
     case APPEND: {
       args *history_entries = read_history();
-      char *resolved_tmp_history_file_path = resolve_path("~/.tmp_history");
+      FILE *history_file = get_history_file(true);
+
       char *resolved_arg_history_file_path =
           resolve_path(input_args.values[option_str_idx + 1]);
-      FILE *tmp_history_file = fopen(resolved_tmp_history_file_path, "w+");
       FILE *arg_history_file = fopen(resolved_arg_history_file_path, "a+");
+
       char *history_append_prefix = "history -a ";
       int append_start_idx = history_entries->length - 2;
       char prev_history_entry[BUFSIZ];
       rewind(arg_history_file);
       while (fgets(prev_history_entry, BUFSIZ, arg_history_file)) {
-        fwrite(prev_history_entry, strlen(prev_history_entry), 1,
-               tmp_history_file);
+        fwrite(prev_history_entry, (strlen(prev_history_entry)) * sizeof(char),
+               1, history_file);
       }
 
       while (append_start_idx > 0) {
@@ -137,15 +139,24 @@ void handle_history_command(args input_args) {
            index++) {
         fwrite(history_entries->values[index],
                (strlen(history_entries->values[index])) * sizeof(char), 1,
-               tmp_history_file);
+               history_file);
       }
-      rename(resolved_tmp_history_file_path, resolved_arg_history_file_path);
+      rewind(history_file);
+
+      fclose(arg_history_file);
+      arg_history_file = fopen(resolved_arg_history_file_path, "w+");
+      char new_history_entry[BUFSIZ];
+      while (fgets(new_history_entry, BUFSIZ, history_file)) {
+        fwrite(new_history_entry, (strlen(new_history_entry)) * sizeof(char), 1,
+               arg_history_file);
+      }
 
       free(resolved_arg_history_file_path);
-      free(resolved_tmp_history_file_path);
       free_args(history_entries);
       fclose(arg_history_file);
-      fclose(tmp_history_file);
+      fclose(history_file);
+
+      break;
     }
 
     case UNKNOWN:

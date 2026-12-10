@@ -71,7 +71,6 @@ void input(char **input_buffer) {
       }
 
       case BACKSPACE: {
-
         delete_in_cursor_place(&input_data);
         break;
       }

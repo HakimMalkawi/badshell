@@ -1,4 +1,6 @@
 #include <stdbool.h>
+#include <stdio.h>
+
 #include "../commands/commands.h"
 #include "../utils/utils.h"
 #include "job/job.h"
@@ -22,4 +24,5 @@ void pipe_commands(commands_arr *commands, int current_index,
 void redirect(args input_args);
 void run(const args input_args, const bool is_forked);
 args *read_history(void);
-void write_history(args input_args, bool is_external);
+void write_history(args input_args, bool is_single_string);
+FILE *get_history_file(bool truncate);
