@@ -13,6 +13,7 @@
 #define FOR_COMMAND(DO)                                                        \
   DO(cd)                                                                       \
   DO(complete)                                                                 \
+  DO(declare)                                                                  \
   DO(echo)                                                                     \
   DO(history)                                                                  \
   DO(exit)                                                                     \
@@ -61,6 +62,7 @@ typedef struct command {
 
 void handle_cd_command(const args input_args);
 void handle_complete_command(const args input_args);
+void handle_declare_command(args input_args);
 void handle_echo_command(char *const *input_arg_values);
 void handle_history_command(args input_args);
 void handle_jobs_command(void);

@@ -12,6 +12,11 @@ void handle_internal_command(cmd command, const args input_args) {
     break;
   }
 
+  case declare_command: {
+    handle_declare_command(input_args);
+    break;
+  }
+
   case echo_command: {
     handle_echo_command(input_args.values);
     break;

@@ -73,6 +73,8 @@ args build_args(const char *input_buffer) {
             realloc(args.values, (args.length + 1) * sizeof(char *)))) {
     exit_with_error("Failed shrink reallocation on args array");
   }
+
+  resolve_declarations(&args);
   args.values[args.length] = NULL;
   return args;
 }
